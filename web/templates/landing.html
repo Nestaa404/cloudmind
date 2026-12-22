@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudMind — Personal Cloud Storage dengan AI Assistant</title>
+    <meta name="description" content="CloudMind: simpan file project kuliahmu sekali, buka lagi di lab mana pun tanpa flashdisk. Personal cloud storage dengan AI Assistant, akses via Telegram Bot dan Web Interface.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='land3') }}">
+</head>
+<body class="landing-page">
+    <header class="landing-nav">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="#fff"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></span>
+            <span>
+                <span class="brand-name">Cloud<em>Mind</em></span>
+                <span class="brand-sub">Penyimpanan pribadi</span>
+            </span>
+        </div>
+        <nav class="landing-nav-actions">
+            <a class="btn-ghost" href="/login">Masuk</a>
+            <a class="btn-primary" href="/register">Daftar</a>
+        </nav>
+    </header>
+
+    <main class="landing-main">
+        <section class="landing-hero2">
+            <div class="hero-copy">
+                <p class="landing-kicker">Personal Cloud Storage &middot; AI Assistant &middot; Telegram Bot &amp; Web</p>
+                <h1>Simpan file project sekali, buka lagi di <span class="hl">lab mana pun</span>.</h1>
+                <p class="landing-lead2">CloudMind adalah penyimpanan cloud pribadi untuk mahasiswa. Upload hasil praktikum dari komputer lab hari ini, lalu buka kembali dari lab lain &mdash; atau dari rumah lewat Telegram &mdash; tanpa flashdisk, tanpa kirim-kirim file ke diri sendiri.</p>
+                <div class="landing-cta left">
+                    <a class="btn-primary btn-large" href="/register">Daftar dengan NPM</a>
+                    <a class="btn-ghost btn-large" href="/login">Sudah punya akun? Masuk</a>
+                </div>
+                <ul class="hero-points">
+                    <li>Akun langsung aktif, tanpa menunggu persetujuan</li>
+                    <li>Data tersimpan di server kampus sendiri (private cloud)</li>
+                </ul>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="mock-window">
+                    <div class="mock-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mock-url">cloudmind.lab</span></div>
+                    <div class="mock-body">
+                        <div class="mock-side">
+                            <span class="mock-pill active">File Saya</span>
+                            <span class="mock-pill">Foto</span>
+                            <span class="mock-pill">Video</span>
+                            <span class="mock-pill">Dokumen</span>
+                            <span class="mock-pill">Audio</span>
+                            <div class="mock-storage"><span>Penyimpanan</span><div class="mock-bar-track"><div class="mock-bar-fill" id="storage-fill"></div></div><small id="storage-used"></small></div>
+                        </div>
+                        <div class="mock-main">
+                            <div class="mock-search">Cari di CloudMind</div>
+                            <div id="mock-files"></div>
+                            <button type="button" class="mock-add" id="mock-add">+ Tambah file</button>
+                            <input type="file" id="demo-file-input" hidden>
+                        </div>
+                    </div>
+                </div>
+                <div class="sample-row">
+                    <span class="sample-label">Coba tambah file contoh:</span>
+                    <button type="button" class="sample-chip" data-name="tugas-akhir.zip" data-size="35">tugas-akhir.zip</button>
+                    <button type="button" class="sample-chip" data-name="presentasi-kelompok.pptx" data-size="12">presentasi-kelompok.pptx</button>
+                    <button type="button" class="sample-chip" data-name="screenshot-error.png" data-size="0.8">screenshot-error.png</button>
+                </div>
+                <div class="mock-chat-card" id="chat-card">
+                    <span class="mock-chat-tag">AI Assistant &mdash; coba tanya</span>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="bubble bot">Halo! Tanya soal file-mu, misalnya carikan file project.</div>
+                    </div>
+                    <div class="suggest-row">
+                        <button type="button" class="suggest-chip">file apa saja yang saya punya?</button>
+                        <button type="button" class="suggest-chip">carikan file project saya</button>
+                        <button type="button" class="suggest-chip">file terbesar apa?</button>
+                    </div>
+                    <form class="chat-form" id="chat-form">
+                        <input type="text" id="chat-input" placeholder="Tulis pertanyaan..." autocomplete="off" aria-label="Pertanyaan untuk AI demo">
+                        <button type="submit" class="btn-primary chat-send">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-strip reveal" aria-label="Ringkas CloudMind">
+            <div class="stat"><strong><span data-count="1">1</span> akun</strong><span>untuk semua ruang lab</span></div>
+            <div class="stat"><strong><span data-count="2">2</span> jalur akses</strong><span>web di lab &amp; Telegram dari rumah</span></div>
+            <div class="stat"><strong><span data-count="4">4</span> kategori</strong><span>foto, video, dokumen, audio</span></div>
+            <div class="stat"><strong><span data-count="100">100</span>% privat</strong><span>data di server kampus sendiri</span></div>
+        </section>
+
+        <section class="landing-section reveal">
+            <h2>Masalah yang diselesaikan</h2>
+            <p class="section-sub">Tiga hal yang paling sering bikin file praktikum hilang arah.</p>
+            <div class="landing-grid">
+                <article class="landing-card">
+                    <span class="icon-chip chip-red-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="#d93025"><path d="M20 18c1.1 0 2-.9 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg></span>
+                    <h3>File tertinggal di PC lab</h3>
+                    <p>Praktikum selesai, file project masih di komputer lab kemarin &mdash; sementara minggu ini pindah ruangan. Dengan CloudMind, file mengikuti akunmu, bukan komputernya.</p>
+                </article>
+                <article class="landing-card">
+                    <span class="icon-chip chip-yellow-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="#b06000"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></span>
+                    <h3>Flashdisk hilang &amp; kena virus</h3>
+                    <p>Media fisik mudah hilang dan jadi jalur virus antar komputer lab. CloudMind menyimpan file di server cloud lokal kampus, dapat dibuka dari komputer lab mana pun di jaringan yang sama.</p>
+                </article>
+                <article class="landing-card">
+                    <span class="icon-chip chip-teal-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="#0288d1"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/></svg></span>
+                    <h3>Sulit melanjutkan di rumah</h3>
+                    <p>Mau lanjut mengerjakan di laptop pribadi, file-nya ada di lab. Tautkan Telegram sekali dari dashboard, lalu ambil dan kirim file lewat bot dari rumah &mdash; dua arah.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-section tinted reveal">
+            <h2>Tiga pilar CloudMind</h2>
+            <p class="section-sub">Sesuai judul: Personal Cloud Storage dengan AI Assistant, akses via Telegram Bot dan Web Interface.</p>
+            <div class="landing-grid">
+                <article class="landing-card">
+                    <span class="icon-chip chip-blue-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="#0b57d0"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></span>
+                    <h3>Personal Cloud Storage</h3>
+                    <p>Ruang penyimpanan pribadi per akun NPM. File tersusun rapi per jenis &mdash; foto, video, dokumen, audio &mdash; dan per tanggal, lengkap dengan pencarian dan statistik pemakaian.</p>
+                </article>
+                <article class="landing-card">
+                    <span class="icon-chip chip-purple-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="#9334e6"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zm7 11l.9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span>
+                    <h3>AI Assistant</h3>
+                    <p>Tanya file-mu dengan bahasa biasa, di dashboard web maupun bot Telegram: <em>&ldquo;file apa saja yang saya punya?&rdquo;</em> AI dapat menampilkan daftar, mencari, dan menyiapkan unduhan file untukmu.</p>
+                </article>
+                <article class="landing-card">
+                    <span class="icon-chip chip-teal-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="#0288d1"><path d="M21.9 4.6l-3.1 14.7c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.6 13.7 2.9 12.2c-1-.3-1-1 .2-1.5l18.4-7.1c.8-.3 1.6.2 1.4 1z"/></svg></span>
+                    <h3>Telegram Bot &amp; Web Interface</h3>
+                    <p>Web untuk bekerja di jaringan lokal lab, Telegram untuk akses dari luar kampus. Satu akun, satu penyimpanan &mdash; file dari web terlihat di bot, dan sebaliknya.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-section reveal">
+            <h2>Cara kerja</h2>
+            <p class="section-sub">Empat langkah, tanpa instal aplikasi tambahan.</p>
+            <div class="steps-grid">
+                <article class="step-card" data-step="1" data-target=".landing-nav" tabindex="0" role="button"><span class="step-num">1</span><h3>Daftar</h3><p>Pakai NPM dan password. Akun langsung aktif.</p></article>
+                <article class="step-card" data-step="2" data-target=".mock-window" tabindex="0" role="button"><span class="step-num">2</span><h3>Upload</h3><p>Kirim file atau ZIP project dari PC lab mana pun lewat browser.</p></article>
+                <article class="step-card" data-step="3" data-target=".mock-window" tabindex="0" role="button"><span class="step-num">3</span><h3>Buka lagi</h3><p>Di lab berikutnya, login dengan akun yang sama &mdash; file-mu menunggu.</p></article>
+                <article class="step-card" data-step="4" data-target="#chat-card" tabindex="0" role="button"><span class="step-num">4</span><h3>Lanjut di rumah</h3><p>Tautkan Telegram, lalu ambil atau kirim file lewat bot.</p></article>
+            </div>
+            <p class="step-detail" id="step-detail">Klik salah satu langkah untuk melihat penjelasannya.</p>
+        </section>
+
+        <section class="cta-band">
+            <h2>File-mu, mengikuti kamu &mdash; bukan komputernya.</h2>
+            <p>Untuk mahasiswa yang berpindah-pindah ruang lab praktikum dan butuh penyimpanan pribadi yang aman, rapi, dan bisa dijangkau dari mana saja.</p>
+            <a class="btn-primary btn-large" href="/register">Mulai menyimpan</a>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <p>CloudMind &mdash; Personal Cloud Storage dengan AI Assistant, Akses via Telegram Bot dan Web Interface.<br>Tugas mata kuliah Cloud Computing.</p>
+    </footer>
+    <div class="demo-toast" id="demo-toast" role="status"></div>
+    <script src="{{ url_for('static', filename='landing.js', v='land3') }}" defer></script>
+</body>
+</html>

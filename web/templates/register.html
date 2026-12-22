@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar — CloudMind</title>
+    <meta name="description" content="Daftar akun CloudMind dengan NPM dan password.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='land3') }}">
+</head>
+<body class="login-page">
+    <main class="login-container">
+        <div class="login-sheet">
+            <header class="login-header">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="#fff"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></span>
+                    <span>
+                        <span class="brand-name">Cloud<em>Mind</em></span>
+                        <span class="brand-sub">Penyimpanan pribadi</span>
+                    </span>
+                </div>
+                <h1>Daftar Akun CloudMind</h1>
+                <p>Pakai NPM kamu sebagai nama pengguna. Akun langsung aktif dan bisa dipakai di semua komputer lab.</p>
+            </header>
+
+            {% if error %}
+            <div class="error-message" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/register">
+                <div class="form-group">
+                    <label for="npm">NPM</label>
+                    <input type="text" id="npm" name="npm" inputmode="numeric"
+                           placeholder="Contoh: 2409020280" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="full_name">Nama Lengkap</label>
+                    <input type="text" id="full_name" name="full_name"
+                           placeholder="Nama sesuai daftar hadir" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Minimal 8 karakter" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Konfirmasi Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password"
+                           placeholder="Ulangi password" required minlength="8" autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-login">Buat Akun</button>
+            </form>
+            <div class="help-text">
+                Sudah punya akun? <a href="/login">Masuk di sini</a>.
+            </div>
+        </div>
+
+        <div class="login-footer">CLOUDMIND — TUGAS CLOUD COMPUTING</div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — CloudMind</title>
+    <meta name="description" content="Masuk ke CloudMind dengan NPM dan password.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='land3') }}">
+</head>
+<body class="login-page">
+    <main class="login-container">
+        <div class="login-sheet">
+            <header class="login-header">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="#fff"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></span>
+                    <span>
+                        <span class="brand-name">Cloud<em>Mind</em></span>
+                        <span class="brand-sub">Penyimpanan pribadi</span>
+                    </span>
+                </div>
+                <h1>Masuk ke CloudMind</h1>
+                <p>Masuk dengan NPM dan password akun CloudMind kamu. File kamu juga bisa diakses lewat bot Telegram CloudMind.</p>
+            </header>
+
+            {% if error %}
+            <div class="error-message" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label for="npm">NPM</label>
+                    <input type="text" id="npm" name="npm" inputmode="numeric"
+                           placeholder="Contoh: 2409020280" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Password akun CloudMind kamu"
+                           required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-login" id="loginBtn">Masuk</button>
+            </form>
+            <div class="help-text">
+                Belum punya akun? <a href="/register">Daftar dengan NPM</a> — langsung aktif, tanpa perlu Telegram.
+            </div>
+
+            <details class="help-text" style="margin-top:16px">
+                <summary>Masuk dengan token bot Telegram (akun lama)</summary>
+                <form method="POST" action="/login-token" id="token-form" style="margin-top:12px">
+                    <div class="form-group">
+                        <label for="token">Token Masuk</label>
+                        <input type="text" id="token" name="token" placeholder="Tempel token dari bot di sini"
+                               autocomplete="one-time-code">
+                        <p class="token-note">Token berlaku 5 menit dan hanya bisa dipakai satu kali. Dapatkan dari tombol <strong>Login Web</strong> di bot CloudMind.</p>
+                    </div>
+                    <button type="submit" class="btn-login" id="loginTokenBtn">Masuk dengan Token</button>
+                </form>
+            </details>
+        </div>
+
+        <div class="login-footer">CLOUDMIND — TUGAS CLOUD COMPUTING</div>
+    </main>
+    <p style="text-align:center;margin-top:18px;font-size:13px;"><a href="/landing">Apa itu CloudMind? Lihat halaman perkenalan</a></p>
+</body>
+</html>

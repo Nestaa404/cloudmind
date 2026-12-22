@@ -1,0 +1,10 @@
+.env
+web/.secret_key
+__pycache__/
+*.py[cod]
+.venv/
+data/*
+!data/.gitkeep
+bot/data/
+*.rar
+*.zip
